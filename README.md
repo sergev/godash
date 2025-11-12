@@ -11,8 +11,8 @@ This version is written in Go and renders the game board with [`tcell`](https://
 - `💰` — treasure; collect every piece to finish the level
 - `🪨` — boulder; falls under gravity and can crush players or enemies
 - `💀` — roaming enemy; touching one ends the game
-- `🟫` — soil; adds a small penalty to your score when you dig through it
-- `🟥` — indestructible walls (encoded as `|` and `-` in level files)
+- `░░` — soil; adds a small penalty to your score when you dig through it
+- `🟫` — indestructible walls (encoded as `|` and `-` in level files)
 - Empty space costs a minimal amount of score with each step
 
 Coins and boulders fall whenever there is empty space beneath them.

@@ -81,8 +81,13 @@ func runInteractive(g *game.Game) error {
 				thing := board[row*g.Width()+col]
 				style := styleForThing(baseStyle, thing)
 				cellX := col * 2
-				screen.SetContent(cellX, row+offsetY, thing.Rune(), nil, style)
-				screen.SetContent(cellX+1, row+offsetY, ' ', nil, style)
+				r := thing.Rune()
+				screen.SetContent(cellX, row+offsetY, r, nil, style)
+				fill := ' '
+				if _, ok := thing.(*game.Turf); ok {
+					fill = r
+				}
+				screen.SetContent(cellX+1, row+offsetY, fill, nil, style)
 			}
 		}
 		screen.Show()
@@ -201,8 +206,13 @@ func runScripted(g *game.Game, path string, interval time.Duration) error {
 				thing := board[row*g.Width()+col]
 				style := styleForThing(baseStyle, thing)
 				cellX := col * 2
-				screen.SetContent(cellX, row+offsetY, thing.Rune(), nil, style)
-				screen.SetContent(cellX+1, row+offsetY, ' ', nil, style)
+				r := thing.Rune()
+				screen.SetContent(cellX, row+offsetY, r, nil, style)
+				fill := ' '
+				if _, ok := thing.(*game.Turf); ok {
+					fill = r
+				}
+				screen.SetContent(cellX+1, row+offsetY, fill, nil, style)
 			}
 		}
 		screen.Show()

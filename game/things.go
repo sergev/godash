@@ -138,7 +138,7 @@ func NewTurf() *Turf {
 }
 
 func (t *Turf) Rune() rune {
-	return '🟫'
+	return '░'
 }
 
 func (t *Turf) Points() int {
@@ -164,11 +164,11 @@ func (s *Space) Points() int {
 type HWall struct{}
 
 func (w *HWall) Rune() rune {
-	return '🟥'
+	return '🟫'
 }
 
 type VWall struct{}
 
 func (w *VWall) Rune() rune {
-	return '🟥'
+	return '🟫'
 }
