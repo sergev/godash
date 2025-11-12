@@ -314,6 +314,23 @@ func (g *Game) Frame() error {
 			continue
 		}
 
+		if player, ok := movable.(*Player); ok {
+			if dir == Left || dir == Right {
+				if boulder, ok := g.board[target].(*Boulder); ok {
+					if pushTarget, pushOK := g.moveIndex(target, dir); pushOK {
+						if _, space := g.board[pushTarget].(*Space); space {
+							g.board[pushTarget] = boulder
+							g.board[idx] = NewSpace()
+							g.board[target] = movable
+							g.playerPos = target
+							player.movesConsumed++
+							visited[boulder] = struct{}{}
+							continue
+						}
+					}
+				}
+			}
+		}
 		consumed, err := movable.Consume(g.board[target])
 		if err != nil {
 			continue

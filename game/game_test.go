@@ -128,3 +128,25 @@ Prd
 		t.Fatal("player should be alive")
 	}
 }
+
+func TestPlayerPushesBoulderHorizontally(t *testing.T) {
+	const layout = "2 4\n*O  \n    \n"
+
+	g := newGame(t, layout)
+	if err := g.QueuePlayerMove(game.Right); err != nil {
+		t.Fatalf("QueuePlayerMove: %v", err)
+	}
+	if err := g.Frame(); err != nil && !errors.Is(err, game.ErrGameOver) {
+		t.Fatalf("Frame: %v", err)
+	}
+	board := g.BoardSnapshot()
+	if _, ok := board[0].(*game.Space); !ok {
+		t.Fatalf("expected original player position to become space, got %T", board[0])
+	}
+	if _, ok := board[1].(*game.Player); !ok {
+		t.Fatalf("expected player to occupy former boulder position, got %T", board[1])
+	}
+	if _, ok := board[2].(*game.Boulder); !ok {
+		t.Fatalf("expected boulder to move right, got %T", board[2])
+	}
+}
