@@ -72,7 +72,7 @@ func runInteractive(g *game.Game) error {
 	draw := func() {
 		screen.Clear()
 		writeString(screen, 0, 0, baseStyle.Bold(true), fmt.Sprintf("Score: %d  Treasure left: %d", g.Score(), g.Treasure()))
-		writeString(screen, 1, 0, baseStyle, status)
+		writeString(screen, 0, 1, baseStyle, status)
 
 		board := g.BoardSnapshot()
 		offsetY := 3
