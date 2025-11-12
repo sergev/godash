@@ -109,6 +109,56 @@ func TestStayCommandAllowsGravity(t *testing.T) {
 	}
 }
 
+func TestBoulderRollsRight(t *testing.T) {
+	const layout = `4 4
+*   
+ O  
+ O  
+----`
+
+	g := newGame(t, layout)
+	for i := 0; i < 2; i++ {
+		if err := g.Frame(); err != nil && !errors.Is(err, game.ErrGameOver) {
+			t.Fatalf("Frame step %d: %v", i, err)
+		}
+	}
+	board := g.BoardSnapshot()
+	if _, ok := board[5].(*game.Space); !ok {
+		t.Fatalf("expected original top boulder position to become space, got %T", board[5])
+	}
+	if _, ok := board[9].(*game.Boulder); !ok {
+		t.Fatalf("expected base boulder to remain in place, got %T", board[9])
+	}
+	if _, ok := board[10].(*game.Boulder); !ok {
+		t.Fatalf("expected boulder to roll down-right to index 10, got %T", board[10])
+	}
+}
+
+func TestBoulderRollsLeft(t *testing.T) {
+	const layout = `4 4
+*  -
+  O-
+  O-
+----`
+
+	g := newGame(t, layout)
+	for i := 0; i < 2; i++ {
+		if err := g.Frame(); err != nil && !errors.Is(err, game.ErrGameOver) {
+			t.Fatalf("Frame step %d: %v", i, err)
+		}
+	}
+	board := g.BoardSnapshot()
+	if _, ok := board[6].(*game.Space); !ok {
+		t.Fatalf("expected original top boulder position to become space, got %T", board[6])
+	}
+	if _, ok := board[10].(*game.Boulder); !ok {
+		t.Fatalf("expected base boulder to remain in place, got %T", board[10])
+	}
+	if _, ok := board[9].(*game.Boulder); !ok {
+		t.Fatalf("expected boulder to roll down-left to index 9, got %T", board[9])
+	}
+}
+
 func TestADLevelParsing(t *testing.T) {
 	const layout = `AD
 size=3x2

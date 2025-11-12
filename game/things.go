@@ -107,8 +107,41 @@ func (b *Boulder) Rune() rune {
 	return '🪨'
 }
 
-func (b *Boulder) NextMove(_ *Game, _ int) Direction {
-	return Down
+func (b *Boulder) NextMove(g *Game, idx int) Direction {
+	downIdx, downOK := g.moveIndex(idx, Down)
+	if downOK {
+		switch g.board[downIdx].(type) {
+		case *Space:
+			return Down
+		case *Player, *PsychoKiller:
+			return Down
+		case *Boulder:
+			tryRoll := func(dir Direction) Direction {
+				sideIdx, sideOK := g.moveIndex(idx, dir)
+				if !sideOK {
+					return Stay
+				}
+				if _, sideSpace := g.board[sideIdx].(*Space); !sideSpace {
+					return Stay
+				}
+				downSideIdx, downSideOK := g.moveIndex(sideIdx, Down)
+				if !downSideOK {
+					return Stay
+				}
+				if _, downSideSpace := g.board[downSideIdx].(*Space); !downSideSpace {
+					return Stay
+				}
+				return dir
+			}
+			if dir := tryRoll(Right); dir != Stay {
+				return dir
+			}
+			if dir := tryRoll(Left); dir != Stay {
+				return dir
+			}
+		}
+	}
+	return Stay
 }
 
 func (b *Boulder) Consume(t Thing) (Thing, error) {
