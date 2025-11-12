@@ -1,6 +1,9 @@
-# ASCII Dash (Go Edition)
+# Goulder Dash
 
-ASCII-Dash is a text-mode homage to the classic Boulder Dash. Collect all of the treasure while avoiding falling boulders and wandering enemies. This version is written in Go and renders the game board with [`tcell`](https://github.com/gdamore/tcell).
+Goulder Dash is a remake of the famous [Boulder Dash](https://en.wikipedia.org/wiki/Boulder_Dash_(video_game))
+game for the Atari 800 from 1984.
+Collect all of the treasure while avoiding falling boulders and wandering enemies.
+This version is written in Go and renders the game board with [`tcell`](https://github.com/gdamore/tcell).
 
 ## Gameplay Rules
 
@@ -12,7 +15,8 @@ ASCII-Dash is a text-mode homage to the classic Boulder Dash. Collect all of the
 - `🟥` — indestructible walls (encoded as `|` and `-` in level files)
 - Empty space costs a minimal amount of score with each step
 
-Coins and boulders fall whenever there is empty space beneath them. Boulders that have gathered momentum by falling can crush anything in their path.
+Coins and boulders fall whenever there is empty space beneath them.
+Boulders that have gathered momentum by falling can crush anything in their path.
 
 ## Requirements
 
@@ -23,7 +27,7 @@ Coins and boulders fall whenever there is empty space beneath them. Boulders tha
 
 ```bash
 go build
-./godash levels/demo.txt
+./godash levels/level.txt
 ```
 
 ### Scripted Runs
@@ -36,7 +40,9 @@ You can replay a recorded set of moves by supplying a file where each non-empty 
 
 ### Level Format
 
-Levels are plain text. The first line contains `HEIGHT WIDTH`. Each subsequent line represents a row with the symbols described above. See `levels/demo.txt` for a working example.
+Levels are plain text. The first line contains `HEIGHT WIDTH`.
+Each subsequent line represents a row with the symbols described above.
+See `levels/demo.txt` for a working example.
 
 ## Origin
 
