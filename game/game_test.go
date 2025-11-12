@@ -108,3 +108,23 @@ func TestStayCommandAllowsGravity(t *testing.T) {
 		t.Fatalf("expected exactly one diamond, got %d", diamondCount)
 	}
 }
+
+func TestADLevelParsing(t *testing.T) {
+	const layout = `AD
+size=3x2
+diamonds=1
+WWW
+Prd
+`
+
+	g := newGame(t, layout)
+	if g.Height() != 2 || g.Width() != 3 {
+		t.Fatalf("expected board 2x3, got %dx%d", g.Height(), g.Width())
+	}
+	if g.Treasure() != 1 {
+		t.Fatalf("expected 1 treasure, got %d", g.Treasure())
+	}
+	if !g.Alive() {
+		t.Fatal("player should be alive")
+	}
+}
