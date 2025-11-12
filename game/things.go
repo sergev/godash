@@ -14,7 +14,7 @@ func NewPlayer() *Player {
 }
 
 func (p *Player) Rune() rune {
-	return '*'
+	return '🙂'
 }
 
 func (p *Player) NextMove(_ *Game, _ int) Direction {
@@ -53,7 +53,7 @@ func (p *Player) Score() int {
 type PsychoKiller struct{}
 
 func (k *PsychoKiller) Rune() rune {
-	return 'x'
+	return '💀'
 }
 
 func (k *PsychoKiller) NextMove(g *Game, _ int) Direction {
@@ -81,7 +81,7 @@ func NewDiamond() *Diamond {
 }
 
 func (d *Diamond) Rune() rune {
-	return '+'
+	return '💰'
 }
 
 func (d *Diamond) NextMove(_ *Game, _ int) Direction {
@@ -104,7 +104,7 @@ type Boulder struct {
 }
 
 func (b *Boulder) Rune() rune {
-	return 'O'
+	return '🪨'
 }
 
 func (b *Boulder) NextMove(_ *Game, _ int) Direction {
@@ -138,7 +138,7 @@ func NewTurf() *Turf {
 }
 
 func (t *Turf) Rune() rune {
-	return '#'
+	return '🟫'
 }
 
 func (t *Turf) Points() int {
@@ -164,11 +164,11 @@ func (s *Space) Points() int {
 type HWall struct{}
 
 func (w *HWall) Rune() rune {
-	return '═'
+	return '🟥'
 }
 
 type VWall struct{}
 
 func (w *VWall) Rune() rune {
-	return '║'
+	return '🟥'
 }

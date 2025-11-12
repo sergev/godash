@@ -80,7 +80,9 @@ func runInteractive(g *game.Game) error {
 			for col := 0; col < g.Width(); col++ {
 				thing := board[row*g.Width()+col]
 				style := styleForThing(baseStyle, thing)
-				screen.SetContent(col, row+offsetY, thing.Rune(), nil, style)
+				cellX := col * 2
+				screen.SetContent(cellX, row+offsetY, thing.Rune(), nil, style)
+				screen.SetContent(cellX+1, row+offsetY, ' ', nil, style)
 			}
 		}
 		screen.Show()
@@ -198,7 +200,9 @@ func runScripted(g *game.Game, path string, interval time.Duration) error {
 			for col := 0; col < g.Width(); col++ {
 				thing := board[row*g.Width()+col]
 				style := styleForThing(baseStyle, thing)
-				screen.SetContent(col, row+offsetY, thing.Rune(), nil, style)
+				cellX := col * 2
+				screen.SetContent(cellX, row+offsetY, thing.Rune(), nil, style)
+				screen.SetContent(cellX+1, row+offsetY, ' ', nil, style)
 			}
 		}
 		screen.Show()
