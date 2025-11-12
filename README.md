@@ -5,6 +5,8 @@ game for the Atari 800 from 1984.
 Collect all of the treasure while avoiding falling boulders and wandering enemies.
 This version is written in Go and renders the game board with [`tcell`](https://github.com/gdamore/tcell).
 
+![](https://github.com/sergev/godash/wiki/images/goulder-dash-demo.gif)
+
 ## Gameplay Rules
 
 - `🙂` — player (WASD or arrow keys to move, `P` to wait in place, `X` or `Esc` to quit)
