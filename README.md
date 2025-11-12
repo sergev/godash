@@ -1,20 +1,43 @@
-# ascii-dash
-ASCII-Dash is a game similar to famous Boulder Dash. Game is very simple and easy to extend with new levels and rules.
-Rules of the game are following.
-Player has to collect all the coins (+) to finish the level. There are bad guys (x) you have to avoid, you will die if they catch you.
-There is a notion of gravity where boulders (O) and coins can fall if there is empty space below. Watch out! player and bad guys can be crushed by a falling boulder.
+# ASCII Dash (Go Edition)
 
-Elements in the game are:
-- "*" - player
-- "x" - bad guy
-- "O" - boulder
-- "#" - soil, will substract 1 form score
-- "+" - coin, will add 15 to score
-- "|" - vertical wall
-- "-" - horizontal wall
+ASCII-Dash is a text-mode homage to the classic Boulder Dash. Collect all of the treasure while avoiding falling boulders and wandering enemies. This version is written in Go and renders the game board with [`tcell`](https://github.com/gdamore/tcell).
+
+## Gameplay Rules
+
+- `*` — player (WASD or arrow keys to move, `P` to wait in place, `X` or `Esc` to quit)
+- `+` — treasure; collect every piece to finish the level
+- `O` — boulder; falls under gravity and can crush players or enemies
+- `x` — roaming enemy; touching one ends the game
+- `#` — soil; adds a small penalty to your score when you dig through it
+- `|` / `-` — indestructible walls
+- Empty space costs a minimal amount of score with each step
+
+Coins and boulders fall whenever there is empty space beneath them. Boulders that have gathered momentum by falling can crush anything in their path.
 
 ## Requirements
-- OSX or Linux, not sure about Windows
-- Scala and JVM environment installed (tested on Scala 2.11.4)
 
-Ported from: https://github.com/martez81/ascii-dash.git
+- Go 1.22 or later
+- A terminal that supports standard ANSI escape sequences (macOS, Linux, and Windows terminals supported by tcell)
+
+## Build & Run
+
+```bash
+go build
+./godash levels/demo.txt
+```
+
+### Scripted Runs
+
+You can replay a recorded set of moves by supplying a file where each non-empty line contains a single character command (`wasdpx`). The `-script` flag drives the simulation and renders each step with a configurable delay:
+
+```bash
+./godash -script moves.txt -interval=150ms levels/demo.txt
+```
+
+### Level Format
+
+Levels are plain text. The first line contains `HEIGHT WIDTH`. Each subsequent line represents a row with the symbols described above. See `levels/demo.txt` for a working example.
+
+## Origin
+
+This port is based on the Scala version originally published at [martez81/ascii-dash](https://github.com/martez81/ascii-dash.git).

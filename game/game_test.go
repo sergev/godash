@@ -1,0 +1,110 @@
+package game_test
+
+import (
+	"errors"
+	"math/rand"
+	"strings"
+	"testing"
+
+	"github.com/sergev/godash/game"
+)
+
+func newGame(t *testing.T, layout string) *game.Game {
+	t.Helper()
+	g, err := game.NewFromReader(strings.NewReader(layout))
+	if err != nil {
+		t.Fatalf("NewFromReader failed: %v", err)
+	}
+	g.Rng = rand.New(rand.NewSource(42))
+	return g
+}
+
+func TestLevelParsing(t *testing.T) {
+	const layout = `3 4
+*+
+
+----`
+
+	g := newGame(t, layout)
+	if g.Height() != 3 || g.Width() != 4 {
+		t.Fatalf("expected board 3x4, got %dx%d", g.Height(), g.Width())
+	}
+	if g.Treasure() != 1 {
+		t.Fatalf("expected 1 treasure, got %d", g.Treasure())
+	}
+	if !g.Alive() {
+		t.Fatal("player should be alive")
+	}
+}
+
+func TestCollectDiamondEndsGame(t *testing.T) {
+	const layout = `3 3
+*+
+
+---`
+
+	g := newGame(t, layout)
+	if err := g.QueuePlayerMove(game.Right); err != nil {
+		t.Fatalf("QueuePlayerMove: %v", err)
+	}
+	err := g.Frame()
+	if !errors.Is(err, game.ErrGameOver) {
+		t.Fatalf("expected ErrGameOver, got %v", err)
+	}
+	if score := g.Score(); score != 30 {
+		t.Fatalf("expected score 30, got %d", score)
+	}
+	if g.Treasure() != 0 {
+		t.Fatalf("expected treasure 0, got %d", g.Treasure())
+	}
+}
+
+func TestBoulderCrushesPlayer(t *testing.T) {
+	const layout = `4 3
+ O
+
+ *
+---`
+
+	g := newGame(t, layout)
+	for i := 0; i < 2; i++ {
+		if err := g.Frame(); err != nil && !errors.Is(err, game.ErrGameOver) {
+			t.Fatalf("Frame step %d: %v", i, err)
+		}
+	}
+	if g.Alive() {
+		t.Fatal("player should have been crushed by boulder")
+	}
+	if err := g.QueuePlayerMove(game.Left); !errors.Is(err, game.ErrPlayerDead) {
+		t.Fatalf("expected ErrPlayerDead when queuing move, got %v", err)
+	}
+}
+
+func TestStayCommandAllowsGravity(t *testing.T) {
+	const layout = `4 3
+ +
+
+ *
+---`
+
+	g := newGame(t, layout)
+	if err := g.QueuePlayerMove(game.Stay); err != nil {
+		t.Fatalf("queue stay: %v", err)
+	}
+	if err := g.Frame(); err != nil {
+		t.Fatalf("frame: %v", err)
+	}
+	board := g.BoardSnapshot()
+	diamondCount := 0
+	for idx, thing := range board {
+		if _, ok := thing.(*game.Diamond); ok {
+			diamondCount++
+			if idx != 4 {
+				t.Fatalf("expected diamond at index 4 after fall, got %d", idx)
+			}
+		}
+	}
+	if diamondCount != 1 {
+		t.Fatalf("expected exactly one diamond, got %d", diamondCount)
+	}
+}
